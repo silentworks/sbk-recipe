@@ -22,6 +22,22 @@ The project started from the [Storyblok Svelte blueprint](https://github.com/sto
 
 ## Getting started
 
+### Set up the Storyblok project
+
+The Storyblok space was created with [Claude Code](https://claude.com/claude-code) and the [Storyblok MCP server](https://www.storyblok.com/docs). To create your own, connect the Storyblok MCP server to Claude Code and give it these prompts in order:
+
+1. > Create a recipe project with Storyblok that has a main recipe listing page and a detail section for each recipe listed. Only give it 3 recipes for now and fill with some content. Create all this using the Storyblok mcp server.
+
+2. When asked which region the Storyblok space is in, answer with your region:
+
+   > EU
+
+3. > Yes let the listing be at the site root. And for the hero images use royalty free images from the internet.
+
+This creates the space with a listing page and three recipes. The categories, the extra recipes and the other fields this site uses were added by later prompts, listed in [AI.md](AI.md).
+
+### Run the site
+
 Requires Node.js 22.17 or later.
 
 ```sh
@@ -47,7 +63,7 @@ npm run dev
 The site is served at https://localhost:5173. It runs over HTTPS (through `vite-plugin-mkcert`) because the Storyblok Visual Editor requires it; the first run creates a local certificate.
 
 > [!NOTE]
-> The site renders whatever is in the Storyblok space it is connected to. A new, empty space needs the components and content described below before the recipe pages will work.
+> The site renders whatever is in the Storyblok space it is connected to. A new, empty space needs the components and content described below before the recipe pages will work; see [Set up the Storyblok project](#set-up-the-storyblok-project).
 
 ### Connect the Visual Editor
 
