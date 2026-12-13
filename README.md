@@ -1,58 +1,42 @@
-# Storyblok Core Space Blueprint: Svelte
+# Recipe Box
 
-Integrate [Svelte](http://svelte.dev/) with [Storyblok](http://www.storyblok.com) as a headless CMS.
+A recipe website built with [SvelteKit](https://svelte.dev/docs/kit) and [Storyblok](https://www.storyblok.com) as a headless CMS. Editors manage recipes, categories and the homepage in Storyblok; the site renders them and lets readers search, filter and scale recipes to the number of people they're cooking for.
 
-This blueprint is ideal for kickstarting new Storyblok and Svelte projects. What's inside:
+The project started from the [Storyblok Svelte blueprint](https://github.com/storyblok/blueprint-core-svelte) and uses [`@storyblok/svelte`](https://storyblok.com/docs/libraries/js/svelte-sdk) with Svelte 5.
 
-- Pre-configured default blocks: `page`, `teaser`, `grid`, and `feature`
-- Support for the Visual Editor's live preview
-- Dynamic routing to fetch and render new stories automatically
-- Minimal styling
+## Features
 
-> [!TIP]
-> Follow our [Svelte guide](https://storyblok.com/docs/guides/svelte) for a step-by-step walkthrough and learn more about Storyblok's range of features, including rich text rendering, custom content modeling, and internationalization. See the [@storyblok/svelte package reference](https://storyblok.com/docs/libraries/js/svelte-sdk) for further information.
+- **Homepage** with a featured recipe and a list of the recipes marked _Show on homepage_.
+- **All Recipes page** (`/recipes`) listing every recipe.
+- **Search and filters**: search titles, summaries, ingredients and tags; filter by category, difficulty and total time (30 min or less, 30 min – 1 hr, 1 – 2 hrs, over 2 hrs); sort by name or quickest. Filters are kept in the URL, so a filtered view can be shared.
+- **Category pages** (for example `/categories/baking`) listing the recipes in each category.
+- **Servings scaler** on every recipe. Changing the servings updates:
+  - ingredient quantities, as kitchen fractions (½, ¾) or sensibly rounded metric amounts (switching between g/kg and ml/litres);
+  - quantities written into the method, such as the number of ramekins;
+  - nutrition totals for the whole batch;
+  - estimated prep, cook and total times, with the original times shown alongside.
 
----
+  The chosen servings are kept in the URL (`?serves=8`).
+- **Print layout** sized for A4: ingredients, then method, then nutrition, without the site header or photo. It prints at the servings currently chosen.
+- **Visual Editor** live preview, including resolved relations (featured recipe, recipe lists and categories).
 
-[![Open in GitHub Codespaces](https://img.shields.io/badge/Open%20in%20GitHub%20Codespaces-dad4ff.svg?style=for-the-badge&logo=GitHub&logoColor=181717&labelColor=ffffff&color=dad4ff)](https://codespaces.new/storyblok/blueprint-blank-svelte)
-[![Try Storyblok free](https://img.shields.io/badge/Try%20Storyblok-dad4ff.svg?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTQuNzA3IDIuNTM4aDIyLjUyOXYyMy41ODdINC43MDd6IiBzdHlsZT0iZmlsbDojZmZmIi8+PHBhdGggZmlsbD0iIzFmMWYxZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMS43NDMgMi42MDFBMi41OTcgMi41OTcgMCAwIDEgNC4zMzUgMGgyMy4zM2EyLjU5NyAyLjU5NyAwIDAgMSAyLjU5MiAyLjYwMXYyMy40MTFhMi41OTcgMi41OTcgMCAwIDEtMi41OTIgMi42MDJIMTIuNTQ4bC0zLjg3MiAzLjIwOGEuNzcuNzcgMCAwIDEtMS4yNjEtLjU5N3YtMi42MTFoLTMuMDhhMi41OTcgMi41OTcgMCAwIDEtMi41OTItMi42MDJabTUuNjcgMi4xMjdoMTIuNDYyYzIuNjkxIDAgNC44NzMgMi4xOSA0Ljg3MyA0Ljg5IDAgMi4xNjQtMS40IDQtMy4zNDIgNC42NDRhNC44ODcgNC44ODcgMCAwIDEgMy45OSA0LjgxYzAgMi43MDEtMi4xODEgNC44OS00Ljg3MyA0Ljg5SDcuNDEzdi05LjQ1NFptMTAuMzY0IDQuNEgxMS45NXYyLjkzNGg1LjgyOGMuODA4IDAgMS40NjItLjY1NiAxLjQ2Mi0xLjQ2NyAwLS44MS0uNjU0LTEuNDY3LTEuNDYyLTEuNDY3em0tNS44MjggNi41Mmg2LjMxNGMuODk3IDAgMS42MjQuNzMgMS42MjQgMS42MyAwIC45MDEtLjcyNyAxLjYzLTEuNjI0IDEuNjNoLTYuMzE0eiIgY2xpcC1ydWxlPSJldmVub2RkIiBzdHlsZT0ic3Ryb2tlLXdpZHRoOjEuNTE3NzUiLz48L3N2Zz4K&labelColor=ffffff)](https://app.storyblok.com/#/signup)
-[![Join the Storyblok Discord community](https://img.shields.io/discord/700316478792138842?style=for-the-badge&logo=discord&label=Join%20our%20community&labelColor=ffffff&color=dad4ff)](https://storyblok.com/join-discord)
+## Getting started
 
-## Get Started
-
-**No Storyblok account yet? [Sign up now](https://app.storyblok.com/#/signup?utm_source=docs) to experience a 14-day free trial of all features and enjoy our completely free Starter plan.**
-
-1. Create an empty new Storyblok space
-2. Create a new repository based on this template
-3. Open the project on your device
-4. Install dependencies (requires Node.js 22.17 or later)
+Requires Node.js 22.17 or later.
 
 ```sh
 npm install
+cp .env.example .env
 ```
 
-### Authentication
-
-In the root of the project, create a `.env` file to store your Storyblok access tokens:
+Fill in `.env`:
 
 ```sh
-STORYBLOK_DELIVERY_API_TOKEN=<REPLACE_WITH_YOUR_TOKEN>
+STORYBLOK_DELIVERY_API_TOKEN=<your space's preview access token>
+STORYBLOK_REGION=eu
 ```
 
-> [!IMPORTANT]
-> Copy your space's preview access token from **Settings** > **Access Tokens**.
-> Learn more about Storyblok [access tokens](https://www.storyblok.com/docs/concepts/access-tokens).
-
-### Connect the Visual Editor
-
-To render a preview of the local project in the Visual Editor, follow these steps:
-
-1. In your space, navigate to **Settings > Visual Editor**.
-2. Set the default environment to `https://localhost:5173/`.
-3. Save.
-4. Open the `home` story.
-5. Click **Config**.
-6. Type `/` in the **Real path**.
+Copy the preview token from **Settings > Access Tokens** in your Storyblok space, and set the region your space was created in (`eu`, `us`, `ca`, `ap` or `cn`). The preview token is needed because the site loads draft content, so editors see changes before they publish. Never commit `.env`.
 
 Run the development server:
 
@@ -60,20 +44,105 @@ Run the development server:
 npm run dev
 ```
 
-> [!IMPORTANT]
-> To connect the Storyblok Visual Editor, the local project must run over HTTPS. Learn more in the [Visual Editor concept](https://www.storyblok.com/docs/concepts/visual-editor#local-development-via-https). See the [Visual Preview part of the Svelte guide](https://storyblok.com/docs/guides/svelte/visual-preview) for detailed instructions.
+The site is served at https://localhost:5173. It runs over HTTPS (through `vite-plugin-mkcert`) because the Storyblok Visual Editor requires it; the first run creates a local certificate.
 
-Back in Storyblok, open the **Home** story to start editing.
+> [!NOTE]
+> The site renders whatever is in the Storyblok space it is connected to. A new, empty space needs the components and content described below before the recipe pages will work.
 
-Happy building!
+### Connect the Visual Editor
+
+1. In your space, go to **Settings > Visual Editor** and set the default environment to `https://localhost:5173/`.
+2. Open the **Home** story, click **Config** and set the **Real path** to `/`.
+
+Changes you make in the editor appear in the preview as you type.
+
+### Build
+
+```sh
+npm run build
+npm run preview
+```
+
+The project uses `@sveltejs/adapter-auto` and includes `netlify.toml` and `vercel.json`, so it deploys to Netlify or Vercel as is. For another host, swap in the [matching adapter](https://svelte.dev/docs/kit/adapters). Set `STORYBLOK_DELIVERY_API_TOKEN` and `STORYBLOK_REGION` in the host's environment variables.
+
+## Content model
+
+Content lives in three places in the space:
+
+| Path            | Content                                                  |
+| --------------- | -------------------------------------------------------- |
+| `home`          | The homepage (`page`), served at `/`                     |
+| `recipes/`      | One `recipe` story per recipe, plus the All Recipes page |
+| `categories/`   | One `category` story per category                        |
+
+### Components
+
+| Component         | Type        | Fields                                                                                                                                                                                                                                                                                 |
+| ----------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`            | Content type | `body`: blocks                                                                                                                                                                                                                                                                       |
+| `recipe`          | Content type | **Content:** `title`, `summary`, `image`, `category` (a category story), `difficulty` (easy, medium or hard), `prep_time`, `cook_time` and `servings` (numbers), `show_on_homepage`. **Ingredients & Method:** `ingredients`, `steps`, `tips` (rich text). **Nutrition:** `calories`, `protein`, `carbs`, `fat`, per serving. **Scaling:** `cook_scaling`, `batch_time`. |
+| `category`        | Content type | `name`, `icon` (an emoji), `description`, `cook_scaling` (the default for its recipes)                                                                                                                                                                                              |
+| `ingredient`      | Nested      | `quantity` (number), `unit`, `name`, `note`                                                                                                                                                                                                                                            |
+| `recipe_step`     | Nested      | `title`, `instruction`                                                                                                                                                                                                                                                                 |
+| `recipe_list`     | Nested      | `headline`, `intro`, `show_all`, `homepage_only`, `show_filters`, `recipes` (hand-picked recipe stories)                                                                                                                                                                              |
+| `featured_recipe` | Nested      | `label`, `recipe`, `blurb`, `cta_label`                                                                                                                                                                                                                                                |
+
+A `recipe_list` shows, in order of precedence: every recipe (`show_all`), the recipes with _Show on homepage_ ticked (`homepage_only`), or the recipes picked in `recipes`. Times are in minutes.
+
+### Writing recipes that scale
+
+- **Ingredients.** Put the amount in `quantity` and the unit in `unit` (`g`, `kg`, `ml`, `litres`, `tsp`, `tbsp`, `cloves` …). Leave `quantity` empty for amounts that shouldn't scale, such as "to taste" or "pinch", and put those words in `unit`.
+- **Quantities in the method.** Wrap a number in double square brackets to scale it with the servings: `Butter [[4]] ramekins` or `add [[60 ml]] of the pasta water`. A bare number is rounded to a whole number; a number with a unit is formatted like an ingredient. Other text, including cooking times in the steps, is left as written.
+- **Times.** Prep time grows more slowly than the quantity (twice the food is about 1.5× the prep). How cook time changes is set with **Cook time when servings change**:
+
+  | Setting             | Use for                               | Effect                                                  |
+  | ------------------- | ------------------------------------- | ------------------------------------------------------- |
+  | Stays the same      | Roasts, one tray of bakes, chilling   | Cook time does not change                               |
+  | Grows a little      | Soups, stews, curries, pasta          | A bigger pot takes longer to heat (doubling ≈ +20%)     |
+  | Cooked in batches   | Pancakes, cookies, pizzas             | Each extra batch adds _Minutes per extra batch_         |
+
+  Set a default on each category; a recipe's own setting overrides it. With neither, the cook time stays the same. The results are estimates, so check the numbers when you add a recipe.
+
+## Project structure
+
+```
+src/
+├── app.css                       Site styles, including the print stylesheet
+├── routes/
+│   ├── +layout.svelte            Header, footer
+│   └── [...slug]/
+│       ├── +page.server.js       Loads the story for the path (`home` for `/`), plus the
+│       │                         category list and, where needed, every recipe
+│       └── +page.svelte          Renders the story; Visual Editor live updates
+└── lib/
+    ├── storyblok.js              Registers each Storyblok component with its Svelte component
+    ├── server/storyblok.js       Content Delivery API client (server only)
+    ├── relations.js              Relation fields resolved for each story
+    ├── catalog.js                Shares the recipe and category lists with every block
+    ├── Recipe.svelte             Recipe page: servings, scaled times, nutrition, print
+    ├── RecipeList.svelte         `recipe_list` block
+    ├── RecipeBrowser.svelte      Search, filters and results grid
+    ├── RecipeCard.svelte         Recipe card used in lists
+    ├── FeaturedRecipe.svelte     `featured_recipe` block
+    ├── Category.svelte           Category page
+    ├── Ingredient.svelte         Scaled ingredient line
+    ├── RecipeStep.svelte         Method step with scaled `[[…]]` quantities
+    ├── scale.js                  Quantity scaling and formatting
+    ├── timing.js                 Prep and cook time estimates
+    ├── servings.js               Shares the scale factor with ingredients and steps
+    ├── recipe.js                 Image URLs, labels, time formatting, filter options
+    └── url.js                    Keeps filters and servings in the query string
+```
+
+To add a new block type, create its Svelte component in `src/lib` and register it in `src/lib/storyblok.js` under the component's technical name in Storyblok.
+
+## Photo credits
+
+Recipe photos are from [Unsplash](https://unsplash.com) and used under the [Unsplash License](https://unsplash.com/license). Each photographer is credited in the image's copyright field in Storyblok, which the recipe page shows under the photo.
 
 ## Resources
 
-- To learn more about what you can do with Storyblok, visit [our documentation and learning hub](https://www.storyblok.com/docs).
-- To learn more about the integration between Storyblok and Svelte, check our [dedicated developer tutorials](https://www.storyblok.com/tutorials?technologies=svelte).
-- - To learn more about Svelte, check the [official documentation](https://svelte.dev/docs).
-
-### Support
-
-- Have questions, need help, want to chat with other users? [Join our Discord community](https://storyblok.com/join-discord).
-- Visit the Storyblok [Help Center](https://support.storyblok.com/hc/en-us).
+- [Storyblok documentation](https://www.storyblok.com/docs)
+- [`@storyblok/svelte` reference](https://storyblok.com/docs/libraries/js/svelte-sdk)
+- [Storyblok Svelte guide](https://storyblok.com/docs/guides/svelte)
+- [SvelteKit documentation](https://svelte.dev/docs/kit)
